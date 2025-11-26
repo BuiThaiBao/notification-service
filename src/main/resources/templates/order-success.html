@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Xác nhận đơn hàng</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .container { max-width: 600px; margin: 0 auto; border: 1px solid #ddd; padding: 20px; }
+        .header { background-color: #f8f9fa; padding: 10px; text-align: center; }
+        .order-info { margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .total { text-align: right; font-weight: bold; margin-top: 20px; font-size: 18px; color: red;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h2>ĐẶT HÀNG THÀNH CÔNG!</h2>
+        <p>Cảm ơn <span th:text="${fullName}">Khách hàng</span> đã mua sắm.</p>
+    </div>
+
+    <div class="order-info">
+
+        <p><strong>Mã đơn hàng:</strong> #<span th:text="${orderId}">123</span></p>
+        <p><strong>Số điện thoại:</strong> <span th:text="${phoneNumber}">0123456789</span></p>
+        <p><strong>Địa chỉ nhận hàng:</strong> <span th:text="${address}">Hà Nội</span></p>
+        <p><strong>Trạng thái:</strong> <span th:text="${orderStatus}">PENDING</span></p>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Sản phẩm</th>
+            <th>Số lượng</th>
+            <th>Đơn giá</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${orderItems}">
+            <td th:text="${item.products.name}">Samsung S24</td>
+            <td th:text="${item.quantity}">1</td>
+            <td th:text="${#numbers.formatDecimal(item.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">10.000.000</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="total">
+        Tổng cộng: <span th:text="${#numbers.formatDecimal(totalPrice, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">50.000.000</span>
+    </div>
+
+    <p style="text-align: center; color: #888; font-size: 12px;">Đây là email tự động, vui lòng không trả lời.</p>
+</div>
+</body>
+</html>
